@@ -1,4 +1,4 @@
-# C One — Do zero ao básico em sistemas embarcados e IoT
+# C One
 
 <p align="center">
   <a href="../README.md"><img src="https://img.shields.io/badge/PT-Português-009739?style=for-the-badge" alt="Português"></a>
@@ -7,60 +7,27 @@
 </p>
 
 
-<p align="center">
-  <a href="https://www.pensarbem.com.br/c-one">
-    <img src="../docs/covers/c-one.png" alt="Capa C One" width="220">
-  </a>
-</p>
+A cooperativa tem tanques, um modem e dois kilobytes de RAM na caixinha. C do `main` ao gateway que atende o telefone: ponteiro, heap, Makefile, bit, thread. Embarcado e IoT sem fingir que é um tutorial de `printf`.
 
-
-<p align="center">
-  [![Prévia e compra](https://img.shields.io/badge/Pensar_Bem-prévia_e_compra-009739?style=for-the-badge)](https://www.pensarbem.com.br/c-one)
-  [![Amazon](https://img.shields.io/badge/Amazon-comprar-FF9900?style=for-the-badge)](https://www.amazon.com.br/dp/B0HMV972F1)
-</p>
-
-```bash
-docker build -t c-one .
-docker run --rm -it -v "${PWD}:/projeto" c-one bash
+```mermaid
+flowchart LR
+  CAIXA[Caixinha] --> GW[Gateway C]
+  GW --> TANQUE[Tanques]
+  GW --> MODEM[Modem]
 ```
 
-No PowerShell o volume é `"${PWD}:/projeto"`.
 
-Primeiro arquivo: `capitulos/00-antes-de-comecar/ola.c`
+## Como acompanhar o livro
 
-### Arquivos por capítulo
+O e-book ensina; esta pasta deixa o programa rodando. Entre em `.`, construa a imagem e abra um terminal nela. Cada capítulo do livro tem uma pasta de exemplos — a versão do arquivo **naquele ponto da história**, não a versão final.
 
-| Capítulo | Arquivos |
-|---|---|
-| `00-antes-de-comecar` | `ola.c` |
-| `01-voce-tem-certeza-que-isso-e-c` | `leitura.c`, `alarme.c` |
-| `03-o-programa-comeca-no-main` | `vazio.c`, `tanque47.c`, `leituras.c` |
-| `04-variaveis-nao-sao-caixas-magicas` | `variaveis.c`, `letra.c`, `tamanhos.c`, `limites.c`, `volta.c`, `converte.c` |
-| `05-quando-o-programa-precisa-decidir` | `alarme1.c`, `alarme2.c`, `alarme3.c`, `status.c` |
-| `06-repetir-e-facil-saber-quando-parar-e-outra-coisa` | `resfria.c`, `tanques.c`, `sms.c`, `continue.c` |
-| `07-a-funcao-que-cresceu-demais` | `regras.c`, `zerar.c` |
-| `08-onde-o-dado-realmente-esta` | `endereco.c`, `vizinhas.c`, `pilha.c` |
-| `09-o-simbolo-que-parece-pequeno-demais` | `ponteiro.c`, `zerar.c`, `leitura.c`, `digita.c` |
-| `10-o-bug-que-desaparece-quando-voce-coloca-um-printf` | `lixo.c`, `status.c` |
-| `11-vinte-e-quatro-leituras` | `horas.c`, `maxima.c`, `contiguo.c`, `t213.c`, `funcao.c` |
-| `12-strings-nao-sao-strings` | `tamanho.c`, `medir.c`, `sms1.c`, `sms2.c` |
-| `13-o-tanque-vira-um-tipo` | `struct.c`, `cadastro.c`, `atualiza.c` |
-| `14-o-arquivo-de-onze-mil-linhas` | `tanque.h`, `tanque.c`, `main.c`, `alarme.c`, `alarme.h` |
-| `15-antes-de-compilar-outra-coisa-acontece` | `pre.c`, `macro.c`, `modem.c` |
-| `16-eu-nao-vou-compilar-37-arquivos-na-mao` | `Makefile` |
-| `17-o-programa-precisa-de-mais-memoria` | `malloc.c`, `cadastro.c`, `cresce.c` |
-| `18-quem-esqueceu-de-dar-free` | `leitura.c`, `depois.c` |
-| `19-a-cooperativa-precisa-lembrar` | `grava.c`, `le.c`, `cem.c`, `historico.h`, `consulta.c` |
-| `20-o-programa-falhou-mas-por-que` | `motivo.c`, `historico.c`, `valida.c` |
-| `21-o-programa-recebe-ordens` | `args.c`, `numero.c`, `opcoes.c` |
-| `22-o-programa-esta-mentindo-para-voce` | `media.c` |
-| `23-funciona-na-minha-maquina` | `tests/test_regras.c` |
-| `24-o-codigo-dentro-da-caixinha` | `bits.c`, `status.h`, `mascaras.c`, `negativo.c` |
-| `25-dois-kilobytes-de-ram` | `fila.h`, `fila.c`, `teste_fila.c` |
-| `26-doze-bytes` | `ordem.c`, `pacote.c`, `pacote.h`, `teste_pacote.c` |
-| `27-o-gateway-atende-o-telefone` | `servidor.c`, `rede.c`, `caixinha.c` |
-| `28-duzentas-e-doze-caixinhas-ao-mesmo-tempo` | `threads.c`, `servidor.c`, `registro.c` |
-| `29-a-falha-das-3h17` | `relatorio.c`, `tests/test_relatorio.c` |
+```bash
+cd .
+docker build -t livro .
+docker run --rm -it -v "${PWD}:/projeto" livro bash
+```
+
+No PowerShell o volume é `"${PWD}:/projeto"`. O projeto final, quando existe, é o sistema inteiro no estado do último capítulo — útil para ver o desenho completo depois de ter construído as peças.
 
 
-Série: [README](../README.md). Editora Pensar Bem · https://www.pensarbem.com.br
+Documentação completa: [README da série](../README.md).
